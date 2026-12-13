@@ -1,0 +1,176 @@
+[
+  {
+    "action": "pronounce",
+    "body": {
+      "glyph": "青",
+      "syllable": "qing"
+    },
+    "expect": {
+      "syllable": "qing"
+    }
+  },
+  {
+    "action": "pronounce",
+    "body": {
+      "glyph": "清",
+      "syllable": "qing"
+    },
+    "expect": {
+      "syllable": "qing"
+    }
+  },
+  {
+    "action": "list_track",
+    "body": {
+      "track": "A",
+      "title": "青山",
+      "artist": "南川",
+      "available": true
+    },
+    "expect": {
+      "title": "青山"
+    }
+  },
+  {
+    "action": "list_track",
+    "body": {
+      "track": "B",
+      "title": "青山",
+      "artist": "北河",
+      "available": true
+    },
+    "expect": {
+      "title": "青山"
+    }
+  },
+  {
+    "action": "transcribe",
+    "body": {
+      "call_id": "C",
+      "listener": "听众甲",
+      "transcript": "我想听清山"
+    },
+    "expect": {
+      "intent": "request"
+    }
+  },
+  {
+    "action": "resolve",
+    "body": {
+      "hearing": "R",
+      "call_id": "C"
+    },
+    "expect": {
+      "options": [
+        "A",
+        "B"
+      ],
+      "prompt": true
+    }
+  },
+  {
+    "action": "confirm",
+    "body": {
+      "request_id": "N",
+      "hearing": "R",
+      "listener": "听众甲",
+      "track": "A",
+      "artist": "北河",
+      "canceled": false
+    },
+    "error": "ask_artist"
+  },
+  {
+    "action": "confirm",
+    "body": {
+      "request_id": "N",
+      "hearing": "R",
+      "listener": "听众甲",
+      "track": "A",
+      "artist": "南川",
+      "canceled": false
+    },
+    "expect": {
+      "position": 1
+    }
+  },
+  {
+    "action": "confirm",
+    "body": {
+      "request_id": "N",
+      "hearing": "R",
+      "listener": "听众甲",
+      "track": "A",
+      "artist": "南川",
+      "canceled": true
+    },
+    "expect": {
+      "position": 0
+    }
+  },
+  {
+    "action": "list_track",
+    "body": {
+      "track": "A",
+      "title": "青山",
+      "artist": "南川",
+      "available": false
+    },
+    "expect": {
+      "available": false
+    }
+  },
+  {
+    "action": "confirm",
+    "body": {
+      "request_id": "M",
+      "hearing": "R",
+      "listener": "听众甲",
+      "track": "A",
+      "artist": "南川",
+      "canceled": false
+    },
+    "error": "resolve_again"
+  },
+  {
+    "action": "resolve",
+    "body": {
+      "hearing": "R2",
+      "call_id": "C"
+    },
+    "expect": {
+      "options": [
+        "B"
+      ]
+    }
+  },
+  {
+    "action": "transcribe",
+    "body": {
+      "call_id": "D",
+      "listener": "听众乙",
+      "transcript": "别放青山"
+    },
+    "expect": {
+      "intent": "cancel"
+    }
+  },
+  {
+    "action": "resolve",
+    "body": {
+      "hearing": "V",
+      "call_id": "D"
+    },
+    "error": "not_a_request"
+  },
+  {
+    "action": "pronounce",
+    "body": {
+      "glyph": "绿",
+      "syllable": "LÜ4"
+    },
+    "expect": {
+      "syllable": "lv"
+    }
+  }
+]
